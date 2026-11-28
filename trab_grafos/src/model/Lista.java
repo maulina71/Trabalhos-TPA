@@ -29,6 +29,17 @@ public class Lista<T> {
         tamanho++;
     }
 
+    // Adiciona no início (útil para montar o caminho crítico de trás pra frente)
+    public void adicionarInicio(T valor) {
+        No novo = new No(valor);
+        novo.proximo = inicio;
+        inicio = novo;
+        if (fim == null) {
+            fim = novo;
+        }
+        tamanho++;
+    }
+
     public T obter(int i) {
         if (i < 0 || i >= tamanho) return null;
         No atual = inicio;
@@ -40,4 +51,25 @@ public class Lista<T> {
 
     public int tamanho() { return tamanho; }
     public boolean vazia() { return tamanho == 0; }
+
+    // --- ITERADOR PRÓPRIO (Para percorrer em O(1) por passo) ---
+    public Iterador<T> iterador() {
+        return new IteradorLista();
+    }
+
+    private class IteradorLista implements Iterador<T> {
+        private No atual = inicio;
+
+        @Override
+        public boolean temProximo() {
+            return atual != null;
+        }
+
+        @Override
+        public T proximo() {
+            T valor = atual.valor;
+            atual = atual.proximo;
+            return valor;
+        }
+    }
 }
