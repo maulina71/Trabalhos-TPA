@@ -30,7 +30,7 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    servico.carregarDeArquivo("grade.txt");
+                    servico.carregarDeArquivo("src/grade.txt");
                     break;
                 case 2:
                     System.out.print("Nome da disciplina: ");
